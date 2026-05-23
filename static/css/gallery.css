@@ -1,0 +1,191 @@
+
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+
+.page-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+
+.reel-count .count-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.4rem;
+  color: var(--accent);
+  display: block;
+  line-height: 1;
+}
+.reel-count { font-size: 0.85rem; color: var(--muted); text-align: right; }
+
+/* Grid */
+.reel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 24px;
+}
+
+/* Card */
+.reel-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.reel-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255,60,0,0.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.reel-video-wrap {
+  aspect-ratio: 9/16;
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+.reel-video-wrap video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.reel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.reel-card:hover .reel-overlay { opacity: 1; }
+
+/* AI badge on clip cards */
+.reel-ai-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  background: rgba(255,60,0,0.85);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+
+.play-btn {
+  width: 56px; height: 56px;
+  background: rgba(255,60,0,0.9);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  transform: scale(0.9);
+  transition: transform 0.2s;
+}
+.reel-card:hover .play-btn { transform: scale(1); }
+
+.reel-info { padding: 16px 18px; }
+.reel-name {
+  font-size: 0.8rem; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-bottom: 6px;
+}
+.reel-meta {
+  display: flex; align-items: center;
+  justify-content: space-between;
+}
+.reel-download {
+  color: var(--muted); font-size: 0.8rem;
+  text-decoration: none;
+  transition: color 0.2s;
+  display: flex; align-items: center; gap: 4px;
+}
+.reel-download:hover { color: var(--text); }
+
+.reel-delete {
+  background: none;
+  border: none;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  transition: transform 0.2s, opacity 0.2s;
+  opacity: 0.6;
+}
+.reel-delete:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+/* Empty state */
+.empty-state {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 100px 40px;
+  color: var(--muted);
+}
+.empty-icon { font-size: 5rem; margin-bottom: 20px; opacity: 0.4; }
+.empty-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.5rem; letter-spacing: 2px;
+  color: var(--text); opacity: 0.3; margin-bottom: 12px;
+}
+.empty-desc { font-size: 0.9rem; margin-bottom: 32px; }
+
+/* Lightbox */
+.lightbox {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 1000;
+  align-items: center; justify-content: center;
+  padding: 40px;
+}
+.lightbox.active { display: flex; animation: fadeIn 0.25s ease; }
+.lightbox-inner {
+  position: relative;
+  max-height: 90vh;
+  aspect-ratio: 9/16;
+}
+.lightbox video { width: 100%; height: 100%; border-radius: 20px; }
+.lightbox-close {
+  position: absolute; top: -50px; right: 0;
+  background: none; border: none;
+  color: var(--text); font-size: 1.5rem;
+  cursor: pointer; padding: 8px;
+  opacity: 0.7; transition: opacity 0.2s;
+}
+.lightbox-close:hover { opacity: 1; }
+
+/* Filter tabs */
+.filter-tabs {
+  display: flex; gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.filter-tab {
+  padding: 7px 16px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.filter-tab:hover { border-color: var(--muted); color: var(--text); }
+.filter-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+@media (max-width: 768px) {
+  .page-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .reel-grid { grid-template-columns: repeat(2,1fr); gap: 14px; }
+}

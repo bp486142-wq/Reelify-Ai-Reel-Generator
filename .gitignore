@@ -1,0 +1,9 @@
+*.mp4
+*.zip
+venv/
+node_modules/
+jobs/
+__pycache__/
+.env
+config.py
+

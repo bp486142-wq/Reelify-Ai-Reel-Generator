@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Login — Reelify{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/login.css">
+{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="auth-brand">
+      <a href="/" class="logo">Reel<span>ify</span></a>
+      <p class="auth-subtitle">Sign in to your workspace and start creating AI-powered reels.</p>
+    </div>
+
+    <!-- Error Message -->
+    {% if error %}
+    <div class="alert alert-error">
+      <span class="alert-icon">✕</span>
+      <span class="alert-text">{{ error }}</span>
+    </div>
+    {% endif %}
+
+    <form action="/login" method="post" class="auth-form" autocomplete="off" id="loginForm">
+      <div class="form-group">
+        <label class="form-label" for="username">Email Address</label>
+        <input id="username" name="username" type="email" class="form-control" 
+               placeholder="your@email.com" value="{{ email or '' }}" required autofocus>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="password-wrapper">
+          <input id="password" name="password" type="password" class="form-control password-input" 
+                 placeholder="Enter your password" required>
+          <button type="button" class="password-toggle" onclick="togglePassword('password')">
+            <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Sign In</button>
+
+      <div class="auth-footer">
+        <a href="/signup" class="auth-link">Don't have an account? Sign Up →</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+function togglePassword(fieldId) {
+  const field = document.getElementById(fieldId);
+  const toggle = event.target.closest('.password-toggle');
+  
+  if (field.type === 'password') {
+    field.type = 'text';
+    toggle.classList.add('active');
+  } else {
+    field.type = 'password';
+    toggle.classList.remove('active');
+  }
+}
+</script>
+{% endblock %}

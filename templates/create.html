@@ -1,0 +1,296 @@
+{% extends "base.html" %}
+{% block title %}Create — Reelify{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/create.css">
+{% endblock %}
+
+{% block content %}
+<main>
+
+  <!-- Page header -->
+  <div class="page-header fade-up" style="margin-bottom:32px;">
+    <div class="page-tag">Studio</div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4rem);letter-spacing:2px;line-height:1;">
+      Create a Reel
+    </h1>
+  </div>
+
+  {% if error %}
+  <div class="alert alert-error" style="margin-bottom:24px;">⚠️ {{ error }}</div>
+  {% endif %}
+
+  <!-- Mode tabs -->
+  <div class="mode-tabs fade-up-2">
+    <button class="mode-tab active" data-mode="image">🖼️ Images → Reel</button>
+    <button class="mode-tab" data-mode="video">🤖 AI: Long Video → Clips</button>
+  </div>
+
+  <input type="hidden" id="uuid-field" value="{{ myid }}">
+
+  <div class="create-layout">
+
+    <!-- ══════════════════════════════════════════
+         LEFT COLUMN — forms
+    ═══════════════════════════════════════════ -->
+    <div>
+
+      <!-- ── IMAGE MODE ── -->
+      <div id="image-mode">
+        <form id="image-form" novalidate>
+
+          <div id="image-alert" class="alert" style="display:none;"></div>
+
+          <!-- Upload zone -->
+          <div class="upload-zone" id="image-zone">
+            <input type="file" id="image-files" accept="image/png,image/jpg,image/jpeg" multiple>
+            <div class="upload-icon">📸</div>
+            <div class="upload-title">Drop images here or click to browse</div>
+            <div class="upload-hint">PNG, JPG — multiple files supported</div>
+          </div>
+
+          <!-- Preview strip -->
+          <div id="preview-strip" class="image-preview-strip" style="margin-bottom:20px;"></div>
+
+          <hr class="divider">
+
+          <!-- Voiceover text -->
+          <div class="form-group">
+            <label class="form-label" for="image-text">Voiceover Script</label>
+            <textarea id="image-text" class="form-control" rows="4"
+              placeholder="Write your script in English, Hindi, or Marathi. The selected AI voice will read it aloud."></textarea>
+          </div>
+
+          <!-- Voice select -->
+          <div class="form-group">
+            <label class="form-label" for="language-select">Script Language</label>
+            <select id="language-select" class="form-control">
+              <option value="en" selected>English</option>
+              <option value="hi">Hindi</option>
+              <option value="mr">Marathi</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="voice-select">AI Voice</label>
+            <select id="voice-select" class="form-control">
+              <option value="pNInz6obpgDQGcFmaJgB">Adam (Default)</option>
+              <option value="EXAVITQu4vr4xnSDxMaL">Bella</option>
+              <option value="VR6AewLTigWG4xSOukaG">Arnold</option>
+              <option value="ErXwobaYiN019PkySvjV">Antoni</option>
+              <option value="MF3mGyEYCl7XYWbV9V6O">Elli</option>
+              <option value="TxGEqnHWrfWFTfGW9XjX">Josh</option>
+            </select>
+          </div>
+
+          <!-- Duration per image -->
+          <div class="form-group">
+            <label class="form-label">Duration per Image</label>
+            <div class="slider-wrap">
+              <input type="range" id="duration" min="1" max="10" value="2">
+              <span class="slider-val" id="duration-val">2s</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:1rem;justify-content:center;">
+            🎬 Generate Reel
+          </button>
+
+        </form>
+      </div>
+
+      <!-- ── VIDEO MODE ── -->
+      <div id="video-mode" style="display:none;">
+
+        <div class="ai-panel">
+          <div class="ai-panel-header">
+            <div class="ai-icon">🤖</div>
+            <div>
+              <div class="ai-panel-title">AI Video Clipper</div>
+              <div class="ai-panel-sub">Upload a long video — AI finds the best moments</div>
+            </div>
+          </div>
+
+          <div id="video-alert" class="alert" style="display:none;margin-bottom:16px;"></div>
+
+          <!-- Video upload zone -->
+          <div class="upload-zone" id="video-zone">
+            <input type="file" id="video-file" accept="video/*">
+            <div class="upload-icon">🎥</div>
+            <div class="upload-title">Drop your long video here</div>
+            <div class="upload-hint">MP4, MOV, AVI, MKV — any length</div>
+          </div>
+
+          <!-- Video info -->
+          <div id="video-info" style="display:none;margin-top:12px;font-size:0.82rem;color:var(--muted);">
+            <span id="video-name-display"></span> · <span id="video-size"></span>
+          </div>
+
+          <!-- Video preview -->
+          <div class="video-preview-wrap" id="video-preview">
+            <video id="video-preview-el" controls muted></video>
+          </div>
+
+          <hr class="divider">
+
+          <!-- Clip settings -->
+          <div class="form-group">
+            <label class="form-label" for="video-text-short">Short Video Narration Script</label>
+            <textarea id="video-text-short" class="form-control" rows="3"
+              placeholder="Enter the script for AI voice replacement on the short video."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="language-select-shortvideo">Script Language</label>
+            <select id="language-select-shortvideo" class="form-control">
+              <option value="en" selected>English</option>
+              <option value="hi">Hindi</option>
+              <option value="mr">Marathi</option>
+            </select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:20px;">
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Number of Clips</label>
+              <select id="num-clips" class="form-control">
+                <option value="3">3</option>
+                <option value="5" selected>5</option>
+                <option value="8">8</option>
+                <option value="10">10</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Min Length (s)</label>
+              <input type="number" id="min-dur" class="form-control" value="15" min="5" max="60">
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Max Length (s)</label>
+              <input type="number" id="max-dur" class="form-control" value="60" min="10" max="180">
+            </div>
+          </div>
+
+          <button id="analyze-btn" class="btn btn-primary" disabled
+            style="width:100%;justify-content:center;padding:13px;font-size:0.95rem;">
+            🤖 Analyze with AI
+          </button>
+          <button id="replace-audio-btn" class="btn btn-secondary" disabled
+            style="width:100%;justify-content:center;padding:13px;font-size:0.95rem;margin-top:12px;">
+            🔊 Replace Voice on Short Video
+          </button>
+        </div>
+
+        <!-- Detected clips -->
+        <div id="clips-section" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+            <div>
+              <div class="page-tag">AI Detected</div>
+              <h3 style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:2px;">Best Moments</h3>
+            </div>
+            <span class="badge badge-accent">Click to select</span>
+          </div>
+
+          <div id="clips-grid" class="ai-clips-grid"></div>
+
+          <hr class="divider">
+
+          <!-- Voiceover for clips -->
+          <div class="form-group">
+            <label class="form-label" for="video-text">Add Voiceover (Optional)</label>
+            <textarea id="video-text" class="form-control" rows="3"
+              placeholder="Enter your narration in English, Hindi, or Marathi for selected clips."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="language-select-video">Script Language</label>
+            <select id="language-select-video" class="form-control">
+              <option value="en" selected>English</option>
+              <option value="hi">Hindi</option>
+              <option value="mr">Marathi</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="voice-select-video">AI Voice</label>
+            <select id="voice-select-video" class="form-control">
+              <option value="pNInz6obpgDQGcFmaJgB">Adam (Default)</option>
+              <option value="EXAVITQu4vr4xnSDxMaL">Bella</option>
+              <option value="VR6AewLTigWG4xSOukaG">Arnold</option>
+              <option value="ErXwobaYiN019PkySvjV">Antoni</option>
+              <option value="MF3mGyEYCl7XYWbV9V6O">Elli</option>
+            </select>
+          </div>
+
+          <button id="export-clips-btn" class="btn btn-primary" disabled
+            style="width:100%;justify-content:center;padding:14px;font-size:1rem;">
+            🎬 Select Clips to Export
+          </button>
+        </div>
+
+      </div>
+      <!-- end video mode -->
+
+    </div>
+    <!-- end left column -->
+
+    <!-- ══════════════════════════════════════════
+         RIGHT COLUMN — phone preview
+    ═══════════════════════════════════════════ -->
+    <div class="preview-panel fade-up-3">
+      <div class="card" style="text-align:center;">
+        <div class="page-tag" style="margin-bottom:16px;">Preview</div>
+        <div class="phone-mock" id="phone-mock">
+          <img id="phone-mock-img" style="display:none;" alt="Preview">
+          <span id="phone-placeholder" style="color:var(--muted);font-size:0.8rem;">
+            Upload images to see<br>a preview here
+          </span>
+        </div>
+        <div class="phone-label">1080 × 1920 · 9:16</div>
+      </div>
+
+      <!-- Quick tips -->
+      <div class="card" style="margin-top:16px;">
+        <div class="page-tag" style="margin-bottom:12px;">Tips</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:8px;">
+            <span>📸</span><span>Use portrait-orientation images for best results</span>
+          </li>
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:8px;">
+            <span>🎙️</span><span>Keep voiceover scripts concise — 1–3 sentences work best</span>
+          </li>
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:8px;">
+            <span>🤖</span><span>For long videos, 5–10 clips is the sweet spot</span>
+          </li>
+          <li style="font-size:0.82rem;color:var(--muted);display:flex;gap:8px;">
+            <span>⚡</span><span>Processing runs in the background — check the gallery</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  <!-- end create-layout -->
+
+</main>
+
+<!-- Processing overlay -->
+<div class="processing-overlay" id="processing-overlay">
+  <div style="text-align:center;max-width:400px;">
+    <div style="font-size:3rem;margin-bottom:20px;">⚙️</div>
+    <div class="processing-title" id="proc-title">Generating Reel…</div>
+    <div class="processing-sub" id="proc-sub" style="color:var(--muted);margin:10px 0 28px;font-size:0.88rem;"></div>
+    <div class="processing-progress">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="proc-bar" style="width:0%"></div>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:0.8rem;margin-top:20px;">
+      You'll be redirected to the gallery when ready
+    </p>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+  <script src="/static/js/create.js"></script>
+{% endblock %}

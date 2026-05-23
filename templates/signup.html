@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — Reelify{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/login.css">
+{% endblock %}
+
+{% block content %}
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="auth-brand">
+      <a href="/" class="logo">Reel<span>ify</span></a>
+      <p class="auth-subtitle">Create your account and start making AI-powered viral reels.</p>
+    </div>
+
+    <!-- Error Message -->
+    {% if error %}
+    <div class="alert alert-error">
+      <span class="alert-icon">✕</span>
+      <span class="alert-text">{{ error }}</span>
+    </div>
+    {% endif %}
+
+    <form action="/signup" method="post" class="auth-form" autocomplete="off" id="signupForm" onsubmit="return validateForm()">
+      <div class="form-group">
+        <label class="form-label" for="fullname">Full Name</label>
+        <input id="fullname" name="fullname" type="text" class="form-control" 
+               placeholder="Your name" value="{{ fullname or '' }}" required autofocus>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input id="email" name="email" type="email" class="form-control" 
+               placeholder="your@email.com" value="{{ email or '' }}" required>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <div class="password-wrapper">
+          <input id="password" name="password" type="password" class="form-control password-input" 
+                 placeholder="At least 8 characters" required onchange="validatePasswords()">
+          <button type="button" class="password-toggle" onclick="togglePassword('password')">
+            <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <small class="form-help">Must be at least 8 characters</small>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="confirm-password">Confirm Password</label>
+        <div class="password-wrapper">
+          <input id="confirm-password" name="confirm_password" type="password" class="form-control password-input" 
+                 placeholder="Confirm your password" required onchange="validatePasswords()">
+          <button type="button" class="password-toggle" onclick="togglePassword('confirm-password')">
+            <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <small class="form-help" id="password-match">Passwords will be validated</small>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Create Account</button>
+
+      <div class="auth-footer">
+        <a href="/login" class="auth-link">Already have an account? Sign In →</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script>
+function togglePassword(fieldId) {
+  const field = document.getElementById(fieldId);
+  const toggle = event.target.closest('.password-toggle');
+  
+  if (field.type === 'password') {
+    field.type = 'text';
+    toggle.classList.add('active');
+  } else {
+    field.type = 'password';
+    toggle.classList.remove('active');
+  }
+}
+
+function validatePasswords() {
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirm-password').value;
+  const matchText = document.getElementById('password-match');
+  
+  if (password && confirmPassword) {
+    if (password === confirmPassword) {
+      matchText.textContent = '✓ Passwords match';
+      matchText.style.color = '#22c55e';
+    } else {
+      matchText.textContent = '✕ Passwords do not match';
+      matchText.style.color = '#ef4444';
+    }
+  } else {
+    matchText.textContent = 'Passwords will be validated';
+    matchText.style.color = '';
+  }
+}
+
+function validateForm() {
+  const password = document.getElementById('password').value;
+  const confirmPassword = document.getElementById('confirm-password').value;
+  const fullname = document.getElementById('fullname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  
+  if (!fullname || !email || !password || !confirmPassword) {
+    alert('All fields are required');
+    return false;
+  }
+  
+  if (password.length < 8) {
+    alert('Password must be at least 8 characters');
+    return false;
+  }
+  
+  if (password !== confirmPassword) {
+    alert('Passwords do not match. Please try again.');
+    return false;
+  }
+  
+  return true;
+}
+</script>
+{% endblock %}

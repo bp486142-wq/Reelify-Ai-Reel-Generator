@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Reelify — AI Short-Form Video Creator{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/index.css">
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div>
+    <div class="hero-tag">✦ AI-Powered Reel Creation</div>
+    <h1 class="hero-title">Turn Any Content<br>Into a <span class="accent">Viral Reel</span></h1>
+    <p class="hero-desc">Upload images or long videos. Reelify's AI finds the best moments, adds voiceover, and exports portrait-mode reels ready for any platform.</p>
+    <div class="hero-cta">
+      <a href="/create" class="btn btn-primary" style="font-size:1rem;padding:14px 32px;">🎬 Start Creating</a>
+      <a href="/gallery" class="btn btn-secondary" style="font-size:1rem;padding:14px 32px;">View Gallery</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="section-label">What You Get</div>
+  <h2 class="section-title">Everything You Need</h2>
+  <div class="feature-grid">
+
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🖼️</div>
+      <div class="feature-title">Image Slideshow Reels</div>
+      <div class="feature-desc">Upload multiple photos and turn them into a smooth 1080×1920 reel with custom timing and AI voiceover narration.</div>
+    </div>
+
+    <div class="feature-card fade-up-2">
+      <div class="feature-icon">🤖</div>
+      <div class="feature-title">AI Video Clipper</div>
+      <div class="feature-desc">Upload any long video — interviews, vlogs, podcasts — and AI automatically finds and extracts the most engaging moments.</div>
+    </div>
+
+    <div class="feature-card fade-up-3">
+      <div class="feature-icon">🎙️</div>
+      <div class="feature-title">ElevenLabs Voiceover</div>
+      <div class="feature-desc">Choose from multiple AI voices. Your description is turned into studio-quality speech and synced to your reel automatically.</div>
+    </div>
+
+    <div class="feature-card fade-up">
+      <div class="feature-icon">📱</div>
+      <div class="feature-title">1080×1920 Export</div>
+      <div class="feature-desc">Every reel is exported in perfect 9:16 portrait format — ready for Instagram Reels, TikTok, YouTube Shorts, and more.</div>
+    </div>
+
+    <div class="feature-card fade-up-2">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">Background Processing</div>
+      <div class="feature-desc">Submit and go. Reels are processed in the background and appear in your gallery the moment they're ready.</div>
+    </div>
+
+    <div class="feature-card fade-up-3">
+      <div class="feature-icon">💾</div>
+      <div class="feature-title">Gallery & Download</div>
+      <div class="feature-desc">All your reels are stored in a beautiful gallery. Watch in a lightbox or download any reel with one click.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AI HIGHLIGHT -->
+<div class="ai-highlight fade-up">
+  <div>
+    <div class="ai-highlight-label">New Feature</div>
+    <h2 class="ai-highlight-title">AI Long Video → Short Clips</h2>
+    <p class="ai-highlight-desc">Got a 30-minute interview or a long vlog? Drop it in. ReelForge analyzes audio energy, scene changes, and content density to automatically extract the most shareable moments — no manual scrubbing needed.</p>
+    <a href="/create" class="btn btn-primary">Try It Now →</a>
+  </div>
+  <div class="ai-steps">
+    <div class="ai-step">
+      <div class="ai-step-num">1</div>
+      <div class="ai-step-text"><strong>Upload your long video</strong> — any length, any format (MP4, MOV, AVI)</div>
+    </div>
+    <div class="ai-step">
+      <div class="ai-step-num">2</div>
+      <div class="ai-step-text"><strong>AI analyzes</strong> audio peaks, scene cuts, and energy spikes to find highlights</div>
+    </div>
+    <div class="ai-step">
+      <div class="ai-step-num">3</div>
+      <div class="ai-step-text"><strong>Preview detected clips</strong> and select which ones to turn into reels</div>
+    </div>
+    <div class="ai-step">
+      <div class="ai-step-num">4</div>
+      <div class="ai-step-text"><strong>Export</strong> selected clips as portrait-mode reels with optional voiceover</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="/" class="logo" style="font-size:1.2rem;">Reel<span>ify</span></a>
+  <span>Built with Love | Bhushan Pawar</span>
+</footer>
+
+{% endblock %}

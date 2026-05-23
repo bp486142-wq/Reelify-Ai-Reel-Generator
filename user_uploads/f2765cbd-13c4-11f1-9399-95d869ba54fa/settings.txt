@@ -1,0 +1,2 @@
+voice_id=pNInz6obpgDQGcFmaJgB
+duration=2

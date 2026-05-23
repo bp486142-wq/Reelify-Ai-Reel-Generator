@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Reelify{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="logo">Reel<span>ify</span></a>
+    <div class="nav-links">
+      <a href="/"        class="nav-link {% if active == 'home'    %}active{% endif %}">Home</a>
+      <a href="/create"  class="nav-link {% if active == 'create'  %}active{% endif %}">Create</a>
+      <a href="/gallery" class="nav-link {% if active == 'gallery' %}active{% endif %}">Gallery</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;">
+      {% if session.get('email') %}
+      <span class="nav-user-info" style="color:var(--muted);font-size:0.85rem;">{{ session.get('fullname') }}</span>
+      <a href="/logout" class="nav-link">Logout</a>
+      {% endif %}
+      <a href="/create" class="btn btn-primary">+ New Reel</a>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash-message flash-{{ category }}" id="flashMsg">
+          <span class="flash-icon">{% if category == 'success' %}✓{% else %}✕{% endif %}</span>
+          <span class="flash-text">{{ message }}</span>
+          <button class="flash-close" onclick="closeFlash()">×</button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+
+  {% block extra_js %}{% endblock %}
+
+  <script>
+    // Auto-close flash message after 5 seconds
+    function closeFlash() {
+      const flashMsg = document.getElementById('flashMsg');
+      if (flashMsg) {
+        flashMsg.classList.add('flash-hide');
+        setTimeout(() => {
+          if (flashMsg.parentNode) {
+            flashMsg.parentNode.removeChild(flashMsg);
+          }
+        }, 300);
+      }
+    }
+
+    // Auto-hide after 5 seconds
+    const flashMsg = document.getElementById('flashMsg');
+    if (flashMsg) {
+      setTimeout(closeFlash, 5000);
+    }
+  </script>
+</body>
+</html>

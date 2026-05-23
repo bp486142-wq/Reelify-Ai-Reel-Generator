@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Gallery — Reelify{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="/static/css/gallery.css">
+{% endblock %}
+
+{% block content %}
+<main>
+
+  <!-- Header -->
+  <div class="page-header fade-up">
+    <div>
+      <div class="page-tag">Output</div>
+      <h1 class="page-title">Reel Gallery</h1>
+    </div>
+    <div class="reel-count">
+      <span class="count-num">{{ reels | length }}</span>
+      Reels Created
+    </div>
+  </div>
+
+  <!-- Filter tabs (only show if there are reels) -->
+  {% if reels %}
+  <div class="filter-tabs fade-up-2">
+    <button class="filter-tab active" data-filter="all">All Reels</button>
+    <button class="filter-tab" data-filter="image">📸 Image Reels</button>
+    <button class="filter-tab" data-filter="ai">🤖 AI Clips</button>
+  </div>
+  {% endif %}
+
+  <!-- Grid -->
+  <div class="reel-grid fade-up-2">
+
+    {% if reels %}
+      {% for reel in reels %}
+      <div class="reel-card"
+           onclick="openLightbox('{{ reel }}')"
+           data-type="{{ 'ai' if '_clip' in reel else 'image' }}">
+
+        <div class="reel-video-wrap">
+          <video src="/static/reels/{{ reel }}" preload="metadata" muted></video>
+
+          {% if '_clip' in reel %}
+          <div class="reel-ai-badge">AI Clip</div>
+          {% endif %}
+
+          <div class="reel-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </div>
+
+        <div class="reel-info">
+          <div class="reel-name">{{ reel | replace('.mp4', '') | truncate(24) }}</div>
+          <div class="reel-meta">
+            <span class="badge {{ 'badge-accent' if '_clip' not in reel else 'badge-warn' }}">
+              {{ '1080×1920' if '_clip' not in reel else 'AI Clip' }}
+            </span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <a href="/static/reels/{{ reel }}"
+                 download
+                 class="reel-download"
+                 onclick="event.stopPropagation()">↓ Save</a>
+              <button class="reel-delete" onclick="deleteReel('{{ reel }}', event)" title="Delete reel">🗑️</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      {% endfor %}
+
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">🎬</div>
+        <div class="empty-title">No Reels Yet</div>
+        <div class="empty-desc">Create your first reel and it will appear here.</div>
+        <a href="/create" class="btn btn-primary">Create First Reel →</a>
+      </div>
+    {% endif %}
+
+  </div>
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox({target:document.getElementById('lightbox')})">✕</button>
+    <video id="lightbox-video" controls></video>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+  <script src="/static/js/gallery.js"></script>
+{% endblock %}
